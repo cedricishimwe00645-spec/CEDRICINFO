@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEDRICINFO.NET</title>
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">C</div>
+      <div>
+        <div id="headerTitle">CEDRICINFO.NET</div>
+        <div id="headerSubtitle" class="header-subtitle">Ahabanza / Home</div>
+      </div>
+    </div>
+    <div class="live-pill">● LIVE</div>
+  </header>
+
+  <main id="appMain"></main>
+
+  <button id="aiFab" class="ai-fab" type="button" aria-label="Cedric AI">✦ Cedric AI</button>
+
+  <nav class="bottom-nav glass" id="bottomNav" aria-label="Main navigation"></nav>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- Hidden Admin Google Sign-In Modal (5 silent taps on footer text) -->
+  <div id="authOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal">
+      <div class="row space-between">
+        <h2 id="authTitle">Admin Access</h2>
+        <button type="button" class="btn-ghost" data-close="authOverlay">✕</button>
+      </div>
+      <p class="muted-text">
+        Injira ukoresheje konti ya Google ya Founder kugira ngo ibyo ushyizeho bihite biba public kw'isi yose.
+      </p>
+      <div id="authError" class="error-box" style="display:none;"></div>
+      <button id="googleSignInBtn" class="btn-primary" type="button">Sign in with Google</button>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="adminOverlay" class="overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="row space-between">
+        <div>
+          <h2>Admin Panel</h2>
+          <div class="admin-badge-text">PUBLIC LIVE SYNC</div>
+        </div>
+        <div class="row">
+          <button id="adminLogoutBtn" class="btn-ghost" type="button">Sign Out</button>
+          <button class="btn-ghost" type="button" data-close="adminOverlay">✕</button>
+        </div>
+      </div>
+
+      <div class="row" id="adminTabs">
+        <button class="btn-primary" data-admin-tab="posts" type="button">Posts</button>
+        <button class="btn-ghost" data-admin-tab="profile" type="button">Profile</button>
+        <button class="btn-ghost" data-admin-tab="features" type="button">Features</button>
+      </div>
+
+      <div id="adminBody"></div>
+    </div>
+  </div>
+
+  <!-- Post Detail / Newspaper Reader Modal -->
+  <div id="readerOverlay" class="overlay" role="dialog" aria-modal="true">
+    <div class="modal" id="readerContent"></div>
+  </div>
+
+  <!-- Cedric AI Modal -->
+  <div id="aiOverlay" class="overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="row space-between">
+        <h2>✦ Cedric AI</h2>
+        <button class="btn-ghost" type="button" data-close="aiOverlay">✕</button>
+      </div>
+      <p class="muted-text">
+        Kuri internet, Cedric AI ikorana na Firebase AI Logic iri muri Android app yawe (nta API key ishyirwa kuri website).
+      </p>
+      <div class="row">
+        <input id="aiInput" type="text" placeholder="Andika ikibazo..." />
+        <button id="aiSendBtn" class="btn-primary" type="button">Send</button>
+      </div>
+      <div id="aiReply" class="muted-text"></div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
